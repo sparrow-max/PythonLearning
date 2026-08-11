@@ -99,6 +99,12 @@ print(x < y, x == y, x % 2 == 0, sep="\n")
 #   3. is teen: ...     (13 <= age < 18)
 # Write your code below ↓
 
+age = 70
+
+print("is adult:", age >= 18)
+print("is senior:", age >= 65)
+print("is teen:", 13 <= age < 18)
+
 
 # ===== Reference Answers (try first, then compare) =====
 # Practice 1:

@@ -89,6 +89,16 @@ print(f"Can not rest:{not (is_weekend or is_holiday)}")
 # 3. a = 10. Print whether a is between 5 and 20 AND not equal to 10.
 # Write your code below ↓
 
+year = 2024
+print((year % 4 == 0 and year % 100 != 0) or year % 400 == 0)  # True
+
+username = "admin"
+password = "123456"
+print(username == "admin" and password == "123456")  # True
+
+a = 10
+print(5 < a < 20 and a != 10)  # False
+
 
 # ===== Reference Answers (try first, then compare) =====
 # Practice 1:
