@@ -1,4 +1,4 @@
-'''
+"""
 ==================================================
 第 13 课：逻辑运算符  |  Logical Operators
 菜单对应：menu.md 第 21 课
@@ -21,17 +21,16 @@
 【易错提醒】
 - 写范围判断时多用链式：18 <= age <= 60
 - and/or/not 的结果仍是布尔值
-'''
-
+"""
 
 # ===== Learn 1: Truth tables =====
-print(True and True)     # True
-print(True and False)    # False
-print(False and False)   # False
-print(True or False)     # True
-print(False or False)    # False
-print(not True)          # False
-print(not False)         # True
+print(True and True)  # True
+print(True and False)  # False
+print(False and False)  # False
+print(True or False)  # True
+print(False or False)  # False
+print(not True)  # False
+print(not False)  # True
 
 # ===== Practice 1 =====
 # Predict, then print:
@@ -39,23 +38,35 @@ print(not False)         # True
 #   False or not True
 # Write your code below ↓
 
+print(True and not False)
+
+print(False or not True)
 
 # ===== Learn 2: Range checks with and =====
 score = 85
-print(60 <= score < 90)             # True  (pass, not excellent)
-print(score >= 90 or score < 60)    # False
+print(60 <= score < 90)  # True  (pass, not excellent)
+print(score >= 90 or score < 60)  # False
 
 # ===== Practice 2 =====
 # age = 18. Print whether 18 <= age <= 60 using and.
 # Change age to 61 and print again.
 # Write your code below ↓
 
+age = 18
 
+print(18 <= age and age <= 60)
+
+age = 61
+
+print(18 <= age and age <= 60)
+
+# => True
+# => False
 # ===== Learn 3: not + or =====
 is_raining = False
-print(not is_raining)               # True
+print(not is_raining)  # True
 weekend = "Saturday"
-print(weekend == "Saturday" or weekend == "Sunday")   # True
+print(weekend == "Saturday" or weekend == "Sunday")  # True
 
 # ===== Practice 3 =====
 # is_weekend = True, is_holiday = False.
@@ -63,6 +74,12 @@ print(weekend == "Saturday" or weekend == "Sunday")   # True
 # Print "cannot rest": not (is_weekend or is_holiday)
 # Write your code below ↓
 
+is_weekend = True
+is_holiday = False
+print(f"Can rest:{is_weekend or is_holiday}")
+print(f"Can not rest:{not (is_weekend or is_holiday)}")
+# => Can rest:True
+# => Can not rest:False
 
 # ===== Big Exercise =====
 # 1. year = 2024. Print whether it is a leap year:
