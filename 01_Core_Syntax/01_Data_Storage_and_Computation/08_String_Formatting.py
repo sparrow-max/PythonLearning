@@ -24,6 +24,7 @@
 【易错提醒】
 - 花括号里可以写表达式，如 {age + 1}
 - 以后写代码优先用 f-string
+- 关键：写填充字符时必须同时写对齐方式（*> 、*^），但 0 是特殊简写——单独写 0 就等于"用 0 填充"。
 """
 
 # ===== Learn 1: f-strings =====
@@ -97,6 +98,13 @@ print(f"{ratio:.1%}")  # 85.6%
 # --- Combined: alignment + precision ---
 print(f"{pi:>10.2f}")  # '      3.14'  (width 10, right, 2 decimals)
 
+# --- Super combined: zero-pad + precision / custom fill + align + precision ---
+# Format spec ORDER:  :[fill][align][0][width][.precision][type]
+print(f"{pi:08.2f}")  # 00003.14     (width 8, zero-pad, 2 decimals)
+print(f"{pi:0>10.2f}")  # 0000003.14   (fill=0, right, width 10, 2 decimals)
+print(f"{pi:*>10.2f}")  # ******3.14   (fill=*, right, width 10, 2 decimals)
+print(f"{pi:*^10.2f}")  # ***3.14***   (fill=*, center, width 10, 2 decimals)
+
 # --- Same format spec, three methods compared ---
 print(f"{pi:.2f}")  # f-string  (recommended)
 print("{:.2f}".format(pi))  # .format() (same :.2f syntax)
@@ -122,6 +130,8 @@ print(f"{total:,}")
 print(f"{score:.1%}")
 
 print(f"{score:>10.2%}")
+
+print(f"{score:*^10.2%}")
 
 # ===== Big Exercise: receipt =====
 # goods = "apple", price = 5.5, count = 4, total = price * count

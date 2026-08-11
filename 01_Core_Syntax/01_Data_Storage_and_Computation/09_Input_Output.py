@@ -36,6 +36,7 @@ print("---")
 # Print 1, 2, 3 on one line WITHOUT spaces (use sep="").
 # Write your code below ↓
 
+print(1, 2, 3, sep="")
 
 # ===== Learn 2: input always returns a string =====
 name = input("Your name: ")
@@ -45,7 +46,8 @@ print(type(name))                       # <class 'str'> always
 # ===== Practice 2 =====
 # Ask for the user's city and print "I live in ...".
 # Write your code below ↓
-
+city = input("Your city: ")
+print(f"I live in {city}.")
 
 # ===== Learn 3: Converting input =====
 age = int(input("Your age: "))          # "18" -> 18
@@ -57,6 +59,9 @@ print(f"Double price: {price * 2}")
 # Ask for two integers and print their sum.
 # Write your code below ↓
 
+a = int(input("First: "))
+b = int(input("Second: "))
+print(a + b)
 
 # ===== Big Exercise: shopping receipt =====
 # 1. input: goods name, unit price (float), quantity (int)
@@ -68,6 +73,16 @@ print(f"Double price: {price * 2}")
 #    total: ...
 #    ----------
 # Write your code below ↓
+
+goods = input("goods: ")
+price = float(input("price: "))
+quantity = int(input("quantity: "))
+total = price * quantity
+print("----------")
+print(f"goods: {goods}")
+print(f"price: {price} x {quantity}")
+print(f"total: {total}")
+print("----------")
 
 
 # ===== Reference Answers (try first, then compare) =====
