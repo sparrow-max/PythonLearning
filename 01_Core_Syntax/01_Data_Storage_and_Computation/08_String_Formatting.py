@@ -109,6 +109,19 @@ print("%.2f" % pi)  # % style   (different: %.2f)
 # 3. Print score as percentage with 1 decimal -> 92.3%
 # Write your code below ↓
 
+price = 9.87654
+
+total = 1234567
+
+score = 0.923
+
+print(f"{price:.2f}")
+
+print(f"{total:,}")
+
+print(f"{score:.1%}")
+
+print(f"{score:>10.2%}")
 
 # ===== Big Exercise: receipt =====
 # goods = "apple", price = 5.5, count = 4, total = price * count
@@ -120,6 +133,15 @@ print("%.2f" % pi)  # % style   (different: %.2f)
 #   ----------
 # Write your code below ↓
 
+goods = "apple"
+price = 5.5
+count = 4
+total = price * count
+print("   ----------")
+print(f"   goods: {goods}")
+print(f"   price: {price} x {count}")
+print(f"   total: {total}")
+print("   ----------")
 
 # ===== Reference Answers (try first, then compare) =====
 # Practice 1:
