@@ -1,0 +1,17 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+*/.gitkeep
+*/*/.gitkeep
+# Virtual environments
+.venv
+.env
+
+#Agent
+.pi/
+AGENTS.md
+menu.md
