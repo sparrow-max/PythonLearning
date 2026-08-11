@@ -1,4 +1,4 @@
-'''
+"""
 ==================================================
 第 09 课：输入与输出  |  Input and Output
 菜单对应：menu.md 第 17 课
@@ -11,6 +11,11 @@
 - print() 输出：逗号分隔、sep 与 end 参数
 - input() 输入：返回值永远是字符串
 - int() / float() 把字符串转成数字
+- 四种类型转换：
+    · int()   字符串/浮点 → 整数（截断，不四舍五入）
+    · float() 字符串/整数 → 浮点数
+    · str()   任意类型 → 字符串
+    · bool()  0/空 → False，非零/非空 → True
 
 【如何使用本文件】
 1. 运行本文件：uv run python 09_Input_Output.py
@@ -22,13 +27,14 @@
 - input() 永远返回字符串！做运算前必须先转换
 - 运行本文件时会暂停等待键盘输入
 - int(“3.9”) 会报错，要先 float() 再 int()
-'''
-
+- int(3.9) = 3（截断，不是四舍五入）
+- bool(“False”) = True（非空字符串都是 True，内容不算）
+"""
 
 # ===== Learn 1: print =====
-print("Hello", "Python", 3.14, True)    # comma = automatic space
-print("A", "B", sep="-")                 # sep changes the separator
-print("A", end="")                       # end="" removes the newline
+print("Hello", "Python", 3.14, True)  # comma = automatic space
+print("A", "B", sep="-")  # sep changes the separator
+print("A", end="")  # end="" removes the newline
 print("B")
 print("---")
 
@@ -41,7 +47,7 @@ print(1, 2, 3, sep="")
 # ===== Learn 2: input always returns a string =====
 name = input("Your name: ")
 print(f"Hi, {name}!")
-print(type(name))                       # <class 'str'> always
+print(type(name))  # <class 'str'> always
 
 # ===== Practice 2 =====
 # Ask for the user's city and print "I live in ...".
@@ -50,7 +56,7 @@ city = input("Your city: ")
 print(f"I live in {city}.")
 
 # ===== Learn 3: Converting input =====
-age = int(input("Your age: "))          # "18" -> 18
+age = int(input("Your age: "))  # "18" -> 18
 print(f"Next year you are {age + 1}")
 price = float(input("Price: "))
 print(f"Double price: {price * 2}")
@@ -62,6 +68,52 @@ print(f"Double price: {price * 2}")
 a = int(input("First: "))
 b = int(input("Second: "))
 print(a + b)
+
+# ===== Learn 4: Type conversion (int / float / str / bool) =====
+# Convert between types using int(), float(), str(), bool()
+
+# --- int() ---
+print(int("42"))  # 42      str -> int
+print(int(3.9))  # 3       float -> int (truncates toward zero, NOT rounds!)
+print(int(-3.9))  # -3      also truncates toward zero
+print(int(True))  # 1       bool -> int (True=1, False=0)
+
+# --- float() ---
+print(float("3.14"))  # 3.14    str -> float
+print(float(5))  # 5.0     int -> float
+
+# --- str() ---
+print(str(42))  # "42"    int -> str
+print(str(3.14))  # "3.14"  float -> str
+print(str(True))  # "True"  bool -> str
+
+# --- bool() ---
+print(bool(0))  # False   zero is falsy
+print(bool(42))  # True    non-zero is truthy
+print(bool(""))  # False   empty string is falsy
+print(bool("hi"))  # True    non-empty string is truthy
+print(bool("False"))  # True (!) non-empty string, content doesn't matter
+
+# --- Pitfall: int("3.9") crashes ---
+# int("3.9")     # ValueError!
+print(int(float("3.9")))  # 3  correct: float first, then int
+
+# ===== Practice 4 =====
+# x = "99", y = 3.7, z = 0, w = ""
+# 1. Convert x to int, add 1, print -> 100
+# 2. Convert y to int, print -> 3
+# 3. Convert z to bool, print -> False
+# 4. Convert w to bool, print -> False
+# Write your code below ↓
+
+x = "99"
+y = 3.7
+z = 0
+w = ""
+print(int(x)+1)
+print(int(y))
+print(bool(z))
+print(bool(w))
 
 # ===== Big Exercise: shopping receipt =====
 # 1. input: goods name, unit price (float), quantity (int)
@@ -95,6 +147,15 @@ print("----------")
 #   a = int(input("First: "))
 #   b = int(input("Second: "))
 #   print(a + b)
+# Practice 4:
+#   x = "99"
+#   y = 3.7
+#   z = 0
+#   w = ""
+#   print(int(x) + 1)    # 100
+#   print(int(y))        # 3
+#   print(bool(z))       # False
+#   print(bool(w))       # False
 # Big Exercise:
 #   goods = input("goods: ")
 #   price = float(input("price: "))
