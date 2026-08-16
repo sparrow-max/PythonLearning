@@ -42,6 +42,18 @@ print(True and not False)
 
 print(False or not True)
 
+print(0 and 1 and 2 and 3)
+
+print(1 and 2 and 3 and 4)
+
+print(0 or 1 or 2 or 3)
+
+print(0 or 0 or 0 or 2)
+# => 0
+# => 4
+# => 1
+# => 2
+
 # ===== Learn 2: Range checks with and =====
 score = 85
 print(60 <= score < 90)  # True  (pass, not excellent)
