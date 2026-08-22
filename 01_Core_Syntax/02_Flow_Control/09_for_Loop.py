@@ -32,6 +32,9 @@ for ch in "Hello":
 # Use a for loop to print each character of "Python" on its own line.
 # Write your code below ↓
 
+for c in "Python":
+    print(c)
+
 
 # ===== Learn 2: for over a list =====
 fruits = ["apple", "banana", "cherry"]
@@ -42,6 +45,10 @@ for fruit in fruits:
 # Given scores = [85, 92, 78, 60], use a for loop to print each score.
 # Write your code below ↓
 
+scores = [85, 92, 78, 60]
+
+for score in scores:
+    print(score)
 
 # ===== Big Exercise =====
 # Given a list of names, print a numbered greeting for each:
@@ -52,7 +59,11 @@ for fruit in fruits:
 # (hint: you can use a counter variable or enumerate)
 # Write your code below ↓
 
-
+names =["Alice", "Bob", "Charlie"]
+i = 1
+for name in names:
+    print(f'{i}. Hello, {name}!')
+    i += 1
 # ===== Reference Answers (try first, then compare) =====
 # Practice 1:
 #   for ch in "Python":

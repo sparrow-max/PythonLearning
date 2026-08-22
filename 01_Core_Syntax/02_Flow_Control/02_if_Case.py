@@ -35,6 +35,11 @@ if score < 60:
 # Ask the user for their age. If age >= 65, print "Senior discount applies."
 # Write your code below ↓
 
+age = int(input("Type your age:"))
+
+if age >= 65:
+    print("Senior discount applies.")
+
 
 # ===== Learn 2: multiple conditions with and =====
 age = int(input("Enter age: "))
@@ -46,6 +51,18 @@ if age >= 18 and has_ticket:
 # Ask for temperature (float). If temp > 35, print "Too hot, stay indoors."
 # Write your code below ↓
 
+temp = float(input("Enter temperature: "))
+
+has_work = bool(int(input("Do you have work to do? (True:1/False:0): ")))
+
+print(has_work)
+
+print(not has_work)
+
+if temp > 35 and (not has_work):
+    print("Too hot and you have no work to do, stay indoors.")
+
+
 
 # ===== Big Exercise =====
 # A simple login check:
@@ -54,6 +71,13 @@ if age >= 18 and has_ticket:
 # 3. Otherwise print "Login failed."
 # Write your code below ↓
 
+username = input("Username: ")
+password = input("Password: ")
+
+if username == "admin" and password == "123456":
+   print("Login successful!")
+else:
+   print("Login failed.")
 
 # ===== Reference Answers (try first, then compare) =====
 # Practice 1:

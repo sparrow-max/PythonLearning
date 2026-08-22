@@ -41,6 +41,18 @@ else:
 #   >= 90 A, >= 80 B, >= 70 C, >= 60 D, else F
 # Write your code below ↓
 
+number = int(input("Enter a number (0-100): "))
+
+if number >= 90:
+    print("A")
+elif number >= 80:
+    print("B")
+elif number >= 70:
+    print("C")
+elif number >= 60:
+    print("D")
+else:
+    print("F")
 
 # ===== Learn 2: only the FIRST match runs =====
 x = 50
@@ -54,6 +66,16 @@ elif x > 20:
 #   >= 35 "Hot", >= 20 "Warm", >= 10 "Cool", else "Cold"
 # Write your code below ↓
 
+temp = float(input("Enter temperature: "))
+
+if temp >= 35:
+    print("Hot")
+elif temp >= 20:
+    print("Warm")
+elif temp >= 10:
+    print("Cool")
+else:
+    print("Cold")
 
 # ===== Big Exercise: BMI calculator =====
 # 1. Ask for weight (kg) and height (m).
@@ -61,6 +83,19 @@ elif x > 20:
 # 3. Print BMI and the category:
 #    < 18.5 "Underweight", < 24 "Normal", < 28 "Overweight", else "Obese"
 # Write your code below ↓
+
+weight = float(input("Enter weight (kg): "))
+height = float(input("Enter height (m): "))
+bmi = weight / (height ** 2)
+print(f"BMI: {bmi:.1f}")
+if bmi < 18.5:
+    print("Underweight")
+elif bmi < 24:
+    print("Normal")
+elif bmi < 28:
+    print("Overweight")
+else:
+    print("Obese")
 
 
 # ===== Reference Answers (try first, then compare) =====

@@ -37,6 +37,10 @@ for i in range(1, 4):         # outer loop: i = 1, 2, 3
 #   *****
 # Write your code below ↓
 
+for i in range(3):
+    for j in range(5):
+        print("*", end="")
+    print()
 
 # ===== Learn 2: multiplication table =====
 for i in range(1, 10):
@@ -53,6 +57,10 @@ for i in range(1, 10):
 #   1 2 3 4 5
 # Write your code below ↓
 
+for i in range(1, 6):
+    for j in range(1, i+1):
+        print(j, end=" ")
+    print()
 
 # ===== Big Exercise =====
 # Print a diamond pattern of stars (height 5 rows, widest in the middle):
@@ -62,6 +70,17 @@ for i in range(1, 10):
 #    ***
 #     *
 # Write your code below ↓
+
+n = 3
+
+for i in range(1, 6):
+    bias = abs(n - i)
+    for j in range(1, 6):
+        if 5 - bias >= j >= bias + 1:
+            print("*",end="")
+        else:
+            print(" ", end="")
+    print()
 
 
 # ===== Reference Answers (try first, then compare) =====

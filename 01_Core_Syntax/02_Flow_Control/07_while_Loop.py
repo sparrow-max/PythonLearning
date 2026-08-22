@@ -25,6 +25,9 @@ r'''
 
 
 # ===== Learn 1: while basics =====
+import numbers
+
+
 count = 1
 while count <= 5:
     print(count)
@@ -36,6 +39,11 @@ print("Loop finished")
 # Print numbers 10 down to 1 using a while loop.
 # Write your code below ↓
 
+num = 10
+
+while num > 0:
+    print(num)
+    num -= 1
 
 # ===== Learn 2: accumulator pattern =====
 total = 0
@@ -49,6 +57,13 @@ print(f"Sum of 1-100: {total}")   # 5050
 # Ask for a number n. Use a while loop to print the sum of 1 to n.
 # Write your code below ↓
 
+n = int(input("n:"))
+i = 0
+t = 1
+while t <= n:
+   i += t
+   t += 1
+print(i)
 
 # ===== Big Exercise =====
 # Print the 9 times table (9x1 to 9x9) using a while loop:
@@ -58,6 +73,11 @@ print(f"Sum of 1-100: {total}")   # 5050
 #   9 x 9 = 81
 # Write your code below ↓
 
+x = 1
+
+while x <= 9:
+    print(f'9 x {x} = {9*x}')
+    x += 1
 
 # ===== Reference Answers (try first, then compare) =====
 # Practice 1:

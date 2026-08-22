@@ -34,6 +34,12 @@ print("Access granted!")
 # Then print "Got it: N".
 # Write your code below ↓
 
+N = int(input("N:"))
+
+while N <= 0:
+    N = int(input("N:"))
+print(f"Got it: {N}")
+
 
 # ===== Learn 2: retry with limit =====
 attempts = 0
@@ -51,6 +57,20 @@ if attempts == 3:
 # Ask the user to guess a secret number (e.g. 42).
 # Keep asking until they get it right. Print "Too high" or "Too low" as hints.
 # Write your code below ↓
+import random
+
+secret_num = random.randint(1,100)
+
+answer = int(input("Enter the answer: "))
+
+while answer != secret_num:
+    if answer < secret_num:
+        print("Too low")
+    elif answer > secret_num:
+        print("Too high")
+    answer = int(input("Enter the answer: "))
+
+print("Correct!")
 
 
 # ===== Big Exercise =====
@@ -63,6 +83,27 @@ if attempts == 3:
 # 6. Quit: break
 # Write your code below ↓
 
+balance:float = 1000
+
+while True:
+    option = int(input("1.Deposit  2.Withdraw  3.Balance  4.Quit: (Please in 1/2/3/4)"))
+    if option == 1:
+        amount = float(input("amount:"))
+        balance += amount
+        print(f"Option completed!Your balance now is {balance:.2f}")
+    elif option == 2:
+        amount = float(input("amount:"))
+        if balance >= amount:
+            balance -= amount
+            print(f"Option completed!Your balance now is {balance:.2f}")
+        else:
+            print("Insufficient balance")
+    elif option == 3:
+        print(f"Your balance is {balance:.2f}")
+    elif option == 4:
+        break
+    else:
+        print("Invalid option")
 
 # ===== Reference Answers (try first, then compare) =====
 # Practice 1:

@@ -36,6 +36,13 @@ else:
 # Otherwise print "Odd".
 # Write your code below ↓
 
+number = int(input("Enter a number: "))
+
+if number % 2 == 0:
+    print("Even")
+else:
+    print("Odd")
+
 
 # ===== Learn 2: positive / negative / zero =====
 num = int(input("Enter a number: "))
@@ -48,6 +55,12 @@ else:
 # Ask for score. If score >= 60 print "Pass", else print "Fail".
 # Write your code below ↓
 
+score = int(input("Enter score:"))
+
+if score >= 60:
+    print("pass")
+else:
+    print("Fail")
 
 # ===== Big Exercise =====
 # A simple shop discount:
@@ -57,6 +70,18 @@ else:
 # 4. Print the final price.
 # Write your code below ↓
 
+total_price = float(input("Total price:"))
+
+discount = 1
+
+if total_price >= 100:
+    discount = 0.2
+    print(f'Your discount is {discount:.0%}')
+    total_price *= discount
+else:
+    print('You don`t get a discount')
+
+print(f'Your total price is {total_price:.2f}')
 
 # ===== Reference Answers (try first, then compare) =====
 # Practice 1:

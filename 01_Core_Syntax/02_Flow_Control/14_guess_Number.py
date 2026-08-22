@@ -38,9 +38,15 @@ print(f"You rolled: {dice}")
 # Simulate rolling two dice and print their sum.
 # Write your code below ↓
 
+num1 = random.randint(1,100)
+
+num2 = random.randint(1,100)
+
+answer = num1 + num2
+
+print(f"{num1} + {num2} = {answer}")
 
 # ===== Learn 2: the full guessing game =====
-answer = random.randint(1, 100)
 attempts = 0
 
 print("Guess a number between 1 and 100!")
@@ -62,6 +68,24 @@ while True:
 # If the user uses all 7 guesses, print "Game over! The answer was N."
 # Write your code below ↓
 
+import random
+
+ans = random.randint(1, 100)
+attempts = 0
+
+while True:
+    if attempts > 7:
+        print(f"Game over! The answer was {ans}.")
+        break
+    guess = int(input("Enter your guess:"))
+    attempts += 1
+    if guess == ans:
+        print(f"Game over! You used {attempts} tries.")
+        break
+    elif guess > ans:
+        print("Too high!")
+    else:
+        print("Too low!")
 
 # ===== Big Exercise: enhanced guessing game =====
 # Build a full game:
@@ -74,6 +98,43 @@ while True:
 #    "Play again? (y/n)". If "y", start a new round.
 # Write your code below ↓
 
+import random
+
+n = random.randint(1, 100)
+
+attempts = 0
+
+while True:
+
+    guess = int(input("Enter your guess: "))
+    attempts += 1
+
+    if guess > n:
+        print(f"Too high! There are {7 - attempts} guesses left.")
+    elif guess < n:
+        print(f"Too low! There are {7 - attempts} guesses left.")
+    else:
+        print(f"You win! Used {attempts} tries.")
+
+        Keepon = input("Play again? (y/n):")
+
+        if Keepon == "y":
+            n = random.randint(1, 100)
+            attempts = 0
+            continue
+        else:
+            break
+    if attempts >= 7:
+        print(f"Game over! Answer was {n}.")
+
+        Keepon = input("Play again? (y/n):")
+
+        if Keepon == "y":
+            n = random.randint(1, 100)
+            attempts = 0
+            continue
+        else:
+            break
 
 # ===== Reference Answers (try first, then compare) =====
 # Practice 1:

@@ -37,6 +37,8 @@ for i in range(1, 6):     # 1, 2, 3, 4, 5
 # (hint: range(10, 101, 10))
 # Write your code below ↓
 
+for i in range(10, 101, 10):
+    print(i)
 
 # ===== Learn 2: range with step =====
 for i in range(0, 10, 2):    # 0, 2, 4, 6, 8 (even numbers)
@@ -49,6 +51,8 @@ for i in range(10, 0, -1):   # 10, 9, 8, ..., 1 (countdown)
 # Use range to print the 7 times table (7x1 to 7x9).
 # Write your code below ↓
 
+for i in range(1, 10):
+    print(f"7 x {i} = {7 * i}")
 
 # ===== Big Exercise =====
 # Print the full 9x9 multiplication table:
@@ -58,6 +62,11 @@ for i in range(10, 0, -1):   # 10, 9, 8, ..., 1 (countdown)
 #   ...
 # (hint: use nested for loops with range)
 # Write your code below ↓
+
+for i in range(1, 10):
+    for j in range(1, i + 1):
+        print(f'{j}x{i}={j*i}',end=" ")
+    print()
 
 
 # ===== Reference Answers (try first, then compare) =====

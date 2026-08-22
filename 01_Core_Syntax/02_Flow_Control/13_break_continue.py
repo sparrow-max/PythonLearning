@@ -37,6 +37,13 @@ print("Done")
 # Print the sum of all entered numbers.
 # Write your code below ↓
 
+num = int(input("Enter your num:"))
+total = 0
+while num != 0:
+    total += num
+    num = int(input("Enter your num:"))
+
+print(f"Total: {total}")
 
 # ===== Learn 2: continue =====
 for i in range(1, 10):
@@ -48,6 +55,10 @@ for i in range(1, 10):
 # Print numbers 1-20, but SKIP multiples of 3 (use continue).
 # Write your code below ↓
 
+for i in range(1, 20):
+    if i % 3 == 0:
+        continue
+    print(i)
 
 # ===== Big Exercise =====
 # 1. Use a for loop with break to find the first multiple of 7
@@ -55,6 +66,16 @@ for i in range(1, 10):
 # 2. Use a for loop with continue to print only the odd numbers from 1 to 50.
 # Write your code below ↓
 
+for i in range(100, 200):
+    if i % 7 == 0:
+        print(f"{i}")
+        break
+
+for i in range(1, 51):
+    if i % 2 != 0:
+        print(i)
+    else:
+        continue
 
 # ===== Reference Answers (try first, then compare) =====
 # Practice 1:

@@ -36,23 +36,22 @@ Python 最基础的概念：直接写在代码里的固定值，不依赖任何�
 - “123”带引号是字符串，123 是数字
 '''
 
-
 # ===== Learn 1: Basic literals =====
-print(42)              # int
-print(3.14)            # float
-print("Hello")         # str
-print(True)            # bool
-print(None)            # NoneType
-print([1, 2, 3])       # list
+print(42)  # int
+print(3.14)  # float
+print("Hello")  # str
+print(True)  # bool
+print(None)  # NoneType
+print([1, 2, 3])  # list
 
 # ===== Practice 1 =====
 # Print 4 literals of different types (int, float, str, bool).
 # Write your code below ↓
-print(1,3.2,"where",False)
+print(1, 3.2, "where", False)
 
 # ===== Learn 2: String literals =====
 # Strings need quotes: single or double, always in matched pairs
-print('single quotes')
+print("single quotes")
 print("double quotes")
 
 # Nested quotes: outer double + inner single (or vice versa)
@@ -73,9 +72,9 @@ print(poem)
 # ===== Practice 3 =====
 # Print a 3-line poem using triple quotes.
 # Write your code below ↓
-print('''
+print("""
 Let's say 'Hello'
-''')
+""")
 
 # ===== Big Exercise =====
 # Print a "name card" using only literals (no variables yet):

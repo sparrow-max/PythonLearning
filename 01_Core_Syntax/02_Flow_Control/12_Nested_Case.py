@@ -38,6 +38,16 @@ for num in range(2, 20):
 # Ask the user for n. Print all prime numbers from 2 to n.
 # Write your code below ↓
 
+n = int(input("n:"))
+
+for num in range(2, n+1):
+    is_prime = True
+    for i in range (2, num):
+        if num % i == 0:
+            is_prime = False
+            break
+    if is_prime:
+        print(num,end=", ")
 
 # ===== Learn 2: right triangle of stars =====
 for i in range(1, 6):
@@ -54,6 +64,10 @@ for i in range(1, 6):
 #   *
 # Write your code below ↓
 
+for i in range(5):
+    for j in range(5-i):
+        print("*",end="")
+    print()
 
 # ===== Big Exercise =====
 # Print a hollow square of stars (side length 5):
@@ -64,6 +78,15 @@ for i in range(1, 6):
 #   *****
 # (hint: first/last row = all stars; other rows = star + spaces + star)
 # Write your code below ↓
+
+size = 5
+for i in range(size):
+    for j in range(size):
+        if i == 0 or i == size - 1 or j == 0 or j == size - 1:
+            print("*", end="")
+        else:
+            print(" ", end="")
+    print()
 
 
 # ===== Reference Answers (try first, then compare) =====

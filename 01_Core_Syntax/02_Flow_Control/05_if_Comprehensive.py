@@ -34,6 +34,11 @@ else:
 # Ask the user for a year. Print whether it is a leap year.
 # Write your code below ↓
 
+year = int(input("Enter year: "))
+if (year % 4 == 0 and year % 100 != 0 ) or (year % 400 == 0):
+    print(f"{year} is a leap year")
+else:
+    print(f"{year} is not a leap year")
 
 # ===== Learn 2: nested if =====
 age = 20
@@ -52,6 +57,15 @@ else:
 #   Else: print "Failed"
 # Write your code below ↓
 
+score = int(input("Your score"))
+
+if score >= 60:
+    if score >= 90:
+        print("Excellent")
+    else:
+        print("Passed")
+else:
+    print("Failed")
 
 # ===== Big Exercise: simple calculator =====
 # 1. Ask for two numbers and an operator (+, -, *, /).
@@ -59,6 +73,27 @@ else:
 # 3. If operator is "/" and the second number is 0, print "Cannot divide by zero."
 # Write your code below ↓
 
+Equations = input("Enter your equation（please separate operators and numbers with spaces）: ")
+
+a, op, b ,*extra = Equations.split()
+if extra:
+    print("Only supports two numbers and one operator.")
+else:
+    a = float(a)
+    b = float(b)
+    if op == "+":
+        print(f'Answer:{a + b}')
+    elif op == "-":
+        print(f'Answer:{a - b}')
+    elif op == "*":
+        print(f'Answer:{a * b}')
+    elif op == "/":
+        if b == 0:
+            print("Cannot divide by zero.")
+        else:
+            print(f'Answer:{a / b}')
+    else:
+        print("Invalid operator.")
 
 # ===== Reference Answers (try first, then compare) =====
 # Practice 1:

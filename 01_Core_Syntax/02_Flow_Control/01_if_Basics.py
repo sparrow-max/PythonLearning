@@ -37,6 +37,10 @@ print("Program continues.")
 # score = 85. If score >= 60, print "Passed!".
 # Write your code below ↓
 
+score = 85
+if score >= 60 :
+    print("Passed!")
+
 
 # ===== Learn 2: indentation matters =====
 # Python uses indentation (4 spaces) to define code blocks
@@ -51,6 +55,13 @@ print("outside the block")  # outside — always runs
 # Then print "Done." outside the if block.
 # Write your code below ↓
 
+temp = 38.5
+
+if temp >= 37.5 :
+    print("Fever!")
+    print("See a doctor.")
+
+print("Done.")
 
 # ===== Big Exercise =====
 # Ask the user for their age (input + int).
@@ -58,6 +69,14 @@ print("outside the block")  # outside — always runs
 # Always print "Goodbye." at the end.
 # Write your code below ↓
 
+age = input("Type your age: ")
+
+age = int(age)
+
+if age >= 18 :
+    print("Welcome, you can enter.")
+
+print("Goodbye.")
 
 # ===== Reference Answers (try first, then compare) =====
 # Practice 1:
