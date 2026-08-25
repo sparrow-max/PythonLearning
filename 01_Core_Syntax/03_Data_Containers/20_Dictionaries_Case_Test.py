@@ -39,7 +39,11 @@ print("Test 1 passed")
 # calculate the price of 3 pens and assert that it equals 7.5.
 # Print "Test passed" after the assertion.
 # Write your code below ↓
+prices = {"pen": 2.5, "book": 20.0}
 
+total_price = prices["pen"] * 3
+assert total_price == 7.5
+print("Test passed")
 
 # ===== Learn 2: test several dictionary operations =====
 user = {"name": "Alice", "active": False}
@@ -55,6 +59,13 @@ print("All user tests passed")
 # Assert that Alice's score is 90, Bob exists, and Charlie is absent.
 # Write your code below ↓
 
+gradebook = {"Alice": 90, "Bob": 80}
+
+assert gradebook["Alice"] == 90
+assert "Bob" in gradebook
+assert "Charlie" not in gradebook
+
+print("All gradebook tests passed")
 
 # ===== Big Exercise: inventory test suite =====
 # Create inventory = {"pen": 20, "book": 10} and perform these actions:
@@ -66,6 +77,19 @@ print("All user tests passed")
 # Print "Inventory tests passed" at the end.
 # Write your code below ↓
 
+inventory = {"pen": 20, "book": 10}
+
+inventory["pen"] -= 3
+
+inventory["bag"] = 5
+
+inventory.pop("book")
+
+assert inventory["pen"] == 17
+assert inventory["bag"] == 5
+assert "book" not in inventory
+
+print("Inventory tests passed")
 
 # ===== Reference Answers (try first, then compare) =====
 # Practice 1:

@@ -41,6 +41,15 @@ print(a, b)
 # Swap left = "L" and right = "R" using one assignment statement.
 # Write your code below ↓
 
+x, y = [10, 20]
+
+print(x, y)
+
+left, right = ["L", "R"]
+
+left, right = right, left
+
+print(left, right)
 
 # ===== Learn 2: starred unpacking =====
 numbers = [1, 2, 3, 4, 5]
@@ -58,6 +67,11 @@ print(first, rest)
 #   2. Print the three variables.
 # Write your code below ↓
 
+scores = [95, 88, 76, 90, 83]
+
+first, *middle, last = scores
+
+print(first, middle, last)
 
 # ===== Learn 3: unpack nested records =====
 student = ["Alice", [90, 95, 88]]
@@ -70,6 +84,14 @@ print(name, first_score, other_scores)
 # unpack it into order_id, customer, product, quantity, unit_price.
 # Calculate and print the total price and a readable receipt line.
 # Write your code below ↓
+
+order = ["ORD-1001", "Alice", "Keyboard", 2, 49.9]
+
+order_id, customer, product, quantity, unit_price = order
+
+total = quantity * unit_price
+
+print(f"Order ID: {order_id}\nCustomer: {customer}\nProduct: {product}\nQuantity: {quantity}\nUnit Price: {unit_price}\nTotal: {total}")
 
 
 # ===== Reference Answers (try first, then compare) =====

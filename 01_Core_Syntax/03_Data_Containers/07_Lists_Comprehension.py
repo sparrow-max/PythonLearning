@@ -42,6 +42,13 @@ print(squares_loop)
 #   2. uppercase versions of ["python", "sql", "ai"]
 # Write your code below ↓
 
+nums = [number ** 3  for number in range(1,6)]
+
+print(nums)
+
+upppercase = [word.upper() for word in ["python", "sql", "ai"]]
+print(upppercase)
+
 
 # ===== Learn 2: filtering with if =====
 even_numbers = [number for number in range(1, 11) if number % 2 == 0]
@@ -55,6 +62,13 @@ print(long_words)
 #   2. a list containing the failed scores (< 60)
 # Write your code below ↓
 
+scores = [45, 72, 88, 59, 96]
+
+pass_scores = [s for s in scores if s >= 60]
+fail_scores = [s for s in scores if s < 60]
+
+print(pass_scores)
+print(fail_scores)
 
 # ===== Learn 3: conditional expression in a comprehension =====
 labels = ["Pass" if score >= 60 else "Fail" for score in [55, 60, 82]]
@@ -66,6 +80,15 @@ print(labels)
 #   2. Create a second list containing only names with at least 4 letters.
 #   3. Print both lists.
 # Write your code below ↓
+
+raw_names = [" alice ", "BOB", " Charlie", "bob "]
+
+Strip_names = [name.strip() for name in raw_names]
+Capital_names = [name.capitalize() for name in Strip_names]
+Long_names = [name for name in Capital_names if len(name) >= 4]
+
+print(Capital_names)
+print(Long_names)
 
 
 # ===== Reference Answers (try first, then compare) =====

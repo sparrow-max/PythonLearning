@@ -35,6 +35,9 @@ print(book, type(book))
 # Print the tuple and its type.
 # Write your code below ↓
 
+tuple = "Alice", 20, "Beijing"
+
+print(tuple, type(tuple))
 
 # ===== Learn 2: unpacking =====
 book = ("Python", 39.9, "beginner")
@@ -50,6 +53,16 @@ print(name, math_score, english_score)
 # Unpack point = (10, 20, 30) into x, y, z.
 # Then unpack record = ("Bob", (80, 88)) into name, score pair variables.
 # Write your code below ↓
+point = (10, 20, 30)
+
+x, y, z =point
+
+record = ("Bob", (80, 88))
+
+name, score_pair = record
+math_score, english_score = score_pair
+
+print(x, y, z, name, math_score, english_score)
 
 
 # ===== Learn 3: starred unpacking and swapping =====
@@ -68,6 +81,13 @@ print(left, right)
 #   2. Calculate floor area and volume.
 #   3. Print a readable report.
 # Write your code below ↓
+
+measurement = ("room-A", 12.5, 8.0, 3.2)
+
+room, length, width, height = measurement
+area = length * width
+volume = area * height
+print(f"{room}: area={area:.1f}, volume={volume:.1f}")
 
 
 # ===== Reference Answers (try first, then compare) =====

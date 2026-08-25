@@ -39,6 +39,14 @@ print("green" in colors)
 #   3. Print the final list and its length.
 # Write your code below ↓
 
+animals = ["cat", "dog", "bird"]
+
+print(animals[0])
+print(animals[-1])
+
+animals[1] = "fish"
+
+print(animals,len(animals),sep="\n")
 
 # ===== Learn 2: change a list =====
 numbers = [10, 20, 30]
@@ -57,6 +65,15 @@ print(f"Removed: {removed}")
 #   4. Print the final list.
 # Write your code below ↓
 
+names = ["Alice", "Bob"]
+
+names.append("Charlie")
+
+names.insert(0, "Zoe")
+
+names.remove("Bob")
+
+print(names)
 
 # ===== Big Exercise: playlist =====
 # Create a playlist with three song names.
@@ -67,6 +84,19 @@ print(f"Removed: {removed}")
 #   4. Remove the last song with pop() and print it.
 #   5. Print the final playlist and its length.
 # Write your code below ↓
+
+playlist = ["Song A", "Song B", "Song C"]
+
+playlist.append("Song D")
+
+playlist.insert(1, "New Song")
+
+playlist[0] = "Replacement"
+
+pop_song = playlist.pop()
+print(f"Removed: {pop_song}")
+
+print(playlist, len(playlist))
 
 
 # ===== Reference Answers (try first, then compare) =====

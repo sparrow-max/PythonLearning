@@ -38,6 +38,16 @@ print(f"Lowest: {min(scores)}")
 # print the total, average (one decimal place), highest, and lowest.
 # Write your code below ↓
 
+tempratures = [18.5, 21.0, 19.5, 25.0, 23.5]
+
+total = sum(tempratures)
+
+average = total/len(tempratures)
+
+print(f"Total: {total}")
+print(f"Average: {average:.1f}")
+print(f"Highest: {max(scores)}")
+print(f"Lowest: {min(scores)}")
 
 # ===== Learn 2: shopping cart totals =====
 cart = [
@@ -57,6 +67,11 @@ print(f"Cart total: {total:.2f}")
 # calculate the total, then print the total after a 10% discount.
 # Write your code below ↓
 
+prices = [19.9, 5.5, 12.0, 8.6]
+
+total = sum(prices)
+discount = total * 0.1
+print(f"Total: {total:.2f}, Discount: {discount:.2f}, Final Total: {total - discount:.2f}")
 
 # ===== Big Exercise: class score report =====
 # Given a list of student records:
@@ -69,6 +84,26 @@ print(f"Cart total: {total:.2f}")
 # Then print the class average.
 # Write your code below ↓
 
+students = [
+    {"name": "Alice", "score": 92},
+    {"name": "Bob", "score": 68},
+    {"name": "Charlie", "score": 85},
+]
+
+total = 0
+
+for student in students:
+    if student["score"] >= 60:
+        result = "Pass"
+    else:
+        result = "Fail"
+
+    total += student["score"]
+
+    print(f'Student name:{student["name"]}, Result: {result}')
+
+average_score = total / len(students)
+print(f"Class average: {average_score:.1f}")
 
 # ===== Reference Answers (try first, then compare) =====
 # Practice 1:

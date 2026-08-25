@@ -39,6 +39,15 @@ print(numbers[:])         # a shallow copy
 #   3. Print a copy of the whole list.
 # Write your code below ↓
 
+letters = ["a", "b", "c", "d", "e", "f"]
+
+print(letters[1: 4])
+
+print(letters[3:])
+
+copy_letters = letters[:]
+print(copy_letters)
+
 
 # ===== Learn 2: step and reverse =====
 values = [0, 1, 2, 3, 4, 5, 6, 7]
@@ -55,6 +64,13 @@ print(values[6:1:-2])     # reverse with a step
 #   3. Print [3, 4, 5, 6].
 # Write your code below ↓
 
+numbers = [1, 2, 3, 4, 5, 6, 7, 8]
+
+print(numbers[1::2])
+
+print(numbers[::-1])
+
+print(numbers[2:6])
 
 # ===== Learn 3: slice assignment =====
 letters = ["a", "b", "c", "d"]
@@ -70,6 +86,15 @@ print(letters)             # the slice can change length
 # Use slicing for every result.
 # Write your code below ↓
 
+pages = list(range(1, 21))
+
+print(pages[0:5])
+
+print(pages[5:10])
+
+print(pages[::2])
+
+print(pages[::-1])
 
 # ===== Reference Answers (try first, then compare) =====
 # Practice 1:

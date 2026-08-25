@@ -11,6 +11,10 @@ r'''
 - list、tuple、set、dict 的特点
 - 可变与不可变
 - 按场景选择合适的容器
+list : 有序、可变、允许重复
+tuple : 有序、不可变、允许重复
+set : 无序、可变、不允许重复
+dict : 键值对、可变、键不可变
 
 【如何使用本文件】
 1. 运行本文件：uv run python 01_Containers_Overview.py
@@ -45,6 +49,18 @@ print(user["name"])
 # Print all four values and their types.
 # Write your code below ↓
 
+foods = ["apple", "chips and fish", "beaf"]
+
+location = (10, 20)
+
+num_set = {1, 2, 1}
+
+book = {"title": "Python for Beginners", "price": 29.99}
+
+print(foods)
+print(location)
+print(num_set)
+print(book)
 
 # ===== Learn 2: mutable versus immutable =====
 numbers = [1, 2, 3]
@@ -67,6 +83,13 @@ print(profile)
 #   4. A person's name, age, and email
 # Write your code below ↓
 
+print('''
+1. dict
+2. tuple
+3. set
+4. list
+    ''')
+
 
 # ===== Big Exercise: container organizer =====
 # Build these four values for a small class:
@@ -77,6 +100,13 @@ print(profile)
 # Print each container and explain in a comment why its type fits.
 # Write your code below ↓
 
+names = ["Alice", "Bob", "Charlie"]
+
+classroom = ("A", 301)
+
+subjects = {"Python", "Math", "English"}
+
+scores = {"Alice": 92, "Bob": 85, "Charlie": 88}
 
 # ===== Reference Answers (try first, then compare) =====
 # Practice 1:

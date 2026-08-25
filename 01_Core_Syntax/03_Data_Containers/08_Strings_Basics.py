@@ -40,6 +40,13 @@ print("Py" in text)
 #   3. Print the word in reverse order.
 # Write your code below ↓
 
+word = "container"
+
+print(word[0],word[-1])
+
+print(word[2:7])
+
+print(word[::-1])
 
 # ===== Learn 2: strings are immutable =====
 name = "Alice"
@@ -57,6 +64,12 @@ print(message)
 #   3. Print whether "Sci" appears in it.
 # Write your code below ↓
 
+first, second = "Data", "Science"
+
+Combined = first + " " + second
+print(Combined)
+print(len(Combined))
+print("Sci" in Combined)
 
 # ===== Big Exercise: text inspector =====
 # Given text = "Python makes data useful":
@@ -66,6 +79,14 @@ print(message)
 #   4. Print its length.
 #   5. Print whether "data" appears in the text.
 # Write your code below ↓
+
+text = "Python makes data useful"
+
+print(text[:5])
+print(text[-6:])
+print(text[::-1])
+print(len(text))
+print("data" in text)
 
 
 # ===== Reference Answers (try first, then compare) =====

@@ -49,6 +49,13 @@ print(shopping, rgb, sorted(tags), user)
 #   4. Product information with named fields
 # Write your code below ↓
 
+gps = (40.7128, -74.0060)
+
+tasks = ["play", "study", "work"]
+
+permission = {"read", "write"}
+
+product = {"name": "Pen", "price": 2.5}
 
 # ===== Learn 2: useful conversions =====
 numbers_list = [1, 2, 2, 3]
@@ -65,6 +72,16 @@ print(sorted(back_to_list))
 # create a tuple, a set, and a sorted list of unique words.
 # Write your code below ↓
 
+words = ["python", "sql", "python", "ai"]
+
+
+words_tuple = tuple(words)
+
+unique_words = sorted(set(words))
+
+unique_words_list = list(unique_words)
+
+print(unique_words)
 
 # ===== Learn 3: nested containers =====
 orders = [
@@ -85,7 +102,21 @@ for order in orders:
 #   3. Find and print contacts with the tag "work".
 #   4. Assert that a chosen contact exists.
 # Write your code below ↓
+contacts = {
+    "Alice": {"phone": "1001", "tags": {"work", "python"}},
+    "Bob": {"phone": "1002", "tags": {"family"}},
+    "Charlie": {"phone": "1003", "tags": {"work"}},
+}
+for name, info in contacts.items():
+    print(name, info)
 
+contacts["Bob"]["tags"].add("work")
+
+for name, info in contacts.items():
+    if "work" in info["tags"]:
+        print(name, info)
+
+assert "Alice" in contacts
 
 # ===== Reference Answers (try first, then compare) =====
 # Practice 1:

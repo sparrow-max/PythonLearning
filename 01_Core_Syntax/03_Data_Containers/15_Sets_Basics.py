@@ -40,7 +40,12 @@ print(sorted(unique_words))
 # Given visitors = ["Alice", "Bob", "Alice", "Charlie", "Bob"],
 # create a set of unique visitors and print its sorted form and length.
 # Write your code below ↓
+visitors = ["Alice", "Bob", "Alice", "Charlie", "Bob"]
 
+uni_visitors = set(visitors)
+print(uni_visitors)
+print(sorted(uni_visitors))
+print(len(uni_visitors))
 
 # ===== Learn 2: add and remove =====
 tags = {"python", "beginner"}
@@ -54,6 +59,11 @@ print(sorted(tags))
 # Add "green", discard "yellow", and print the sorted set.
 # Write your code below ↓
 
+colors = {"red", "blue"}
+
+colors.add("green")
+colors.discard("yellow")
+print(sorted(colors))
 
 # ===== Big Exercise: unique word counter =====
 # Given words = ["red", "blue", "red", "green", "blue", "red"]:
@@ -62,6 +72,13 @@ print(sorted(tags))
 #   3. Check whether "green" and "yellow" are present.
 # Write your code below ↓
 
+words = ["red", "blue", "red", "green", "blue", "red"]
+
+unique_words = set(words)
+print(sorted(unique_words))
+print(len(unique_words))
+print("green" in unique_words)
+print("yellow" in unique_words)
 
 # ===== Reference Answers (try first, then compare) =====
 # Practice 1:

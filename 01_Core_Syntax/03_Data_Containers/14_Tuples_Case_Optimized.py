@@ -42,6 +42,17 @@ for name, score in records:
 # Print each city and its population using tuple unpacking.
 # Write your code below ↓
 
+cities = ["Beijing", "Shanghai", "Shenzhen"]
+
+populations = [21.5, 24.8, 17.6]
+
+records = []
+
+for index in range(len(cities)):
+    records.append((cities[index],populations[index]))
+
+for city, population in records:
+    print(f"{city}: {population}")
 
 # ===== Learn 2: fixed versus changing data =====
 # A coordinate has a fixed shape: use a tuple.
@@ -58,6 +69,9 @@ print(tasks)
 # Store them in a list, then print the most expensive price using max().
 # Write your code below ↓
 
+products = [("product1", 11.9), ("product2", 22.9), ("product3", 33.9)]
+
+print(max(products))
 
 # ===== Learn 3: tuple records can contain mutable values =====
 record = ("Alice", ["Python", "SQL"])
@@ -71,6 +85,15 @@ print(record)
 # Add one new contact without creating another parallel list.
 # Write your code below ↓
 
+names = ["Alice", "Bob"]
+emails = ["alice@example.com", "bob@example.com"]
+records = []
+
+for index in range(len(names)):
+    records.append((names[index], emails[index]))
+
+for name, email in records:
+    print(f"{name} <{email}>")
 
 # ===== Reference Answers (try first, then compare) =====
 # Practice 1:

@@ -37,6 +37,10 @@ print("Alice" in student)       # False: in checks keys
 # Print the title and price, then print whether the key "author" exists.
 # Write your code below ↓
 
+book = {"title": "Faust", "author": "Goethe", "price": 20}
+
+print(book["title"], book["price"])
+print("author" in book)
 
 # ===== Learn 2: update and inspect =====
 student = {"name": "Alice", "age": 20}
@@ -52,6 +56,11 @@ print(student.items())
 # change the price to 3.0, add stock = 100, and print the dictionary.
 # Write your code below ↓
 
+product = {"name": "pen", "price": 2.5}
+
+product["price"] = 3.0
+
+product["stock"] = 100
 
 # ===== Big Exercise: user profile =====
 # Create a profile dictionary with name, age, email, and is_member.
@@ -61,6 +70,18 @@ print(student.items())
 #   4. Print all key-value pairs with a loop.
 # Write your code below ↓
 
+profile = {
+    "name": "Alice",
+    "age": 20,
+    "email": "alice@example.com",
+    "is_member": False,
+}
+
+print(profile["name"], profile["email"])
+profile["is_member"] = True
+profile["city"] = "Beijing"
+for key, value in profile.items():
+    print(f"{key}: {value}")
 
 # ===== Reference Answers (try first, then compare) =====
 # Practice 1:

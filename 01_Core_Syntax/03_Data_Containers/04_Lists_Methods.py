@@ -43,6 +43,17 @@ print(items, last, first)
 # remove 3, and pop the last value. Print the list and popped value.
 # Write your code below ↓
 
+numbers = [1, 2, 3]
+
+numbers.extend([4, 5])
+
+numbers.insert(0, 0)
+
+numbers.remove(3)
+
+poped = numbers.pop()
+
+print(numbers, poped)
 
 # ===== Learn 2: sort, reverse, and copy =====
 scores = [72, 95, 68, 88]
@@ -67,6 +78,13 @@ print(result)                         # None
 #   3. Print both lists.
 # Write your code below ↓
 
+words = ["banana", "apple", "cherry"]
+
+sorted_words = sorted(words)
+
+words.sort(reverse=True)
+
+print(f"sorted_words: {sorted_words}, words: {words}")
 
 # ===== Big Exercise: score manager =====
 # Given scores = [88, 72, 95, 60, 88]:
@@ -77,6 +95,19 @@ print(result)                         # None
 #   5. Make a copy, append 0 to the copy, and prove the original is unchanged.
 # Write your code below ↓
 
+scores = [88, 72, 95, 60, 88]
+
+scores.append(100)
+
+scores.remove(60)
+
+scores.sort(reverse=True)
+
+print(f"Highest:{scores[0]}, Lowest:{scores[-1]}, Scores:{scores}")
+
+copy_scores = scores.copy()
+copy_scores.append(0)
+print(f"copy_scores: {copy_scores}, scores: {scores}")
 
 # ===== Reference Answers (try first, then compare) =====
 # Practice 1:

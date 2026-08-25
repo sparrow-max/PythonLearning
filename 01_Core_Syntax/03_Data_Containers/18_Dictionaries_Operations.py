@@ -40,6 +40,16 @@ print(config)
 #   3. Update settings with theme = "dark".
 # Write your code below ↓
 
+settings = {"volume": 80}
+
+print(settings.get("volume"))
+
+print(settings.get("theme", "light"))
+
+settings.update({"theme":"dark"})
+
+print(settings)
+
 
 # ===== Learn 2: remove operations =====
 cart = {"apple": 3, "banana": 2, "orange": 1}
@@ -58,7 +68,13 @@ print(cart)
 #   2. Add Diana with score 90.
 #   3. Print the remaining dictionary.
 # Write your code below ↓
+scores = {"Alice": 92, "Bob": 85, "Charlie": 88}
 
+bob_score = scores.pop("Bob")
+
+scores["Diana"] = 90
+
+print(scores)
 
 # ===== Learn 3: nested dictionaries =====
 users = {
@@ -77,7 +93,18 @@ print(users)
 #   4. Remove "book" with pop() and print its removed quantity.
 #   5. Print the final inventory.
 # Write your code below ↓
+inventory = {"pen": 20, "book": 10}
 
+print(inventory.get("bag", 0))
+
+inventory["bag"] = 5
+
+inventory["pen"] -= 3
+
+removed_book = inventory.pop("book")
+print(f"Removed books: {removed_book}")
+
+print(inventory)
 
 # ===== Reference Answers (try first, then compare) =====
 # Practice 1:

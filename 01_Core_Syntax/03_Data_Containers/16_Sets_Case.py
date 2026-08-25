@@ -26,6 +26,9 @@ r'''
 '''
 
 # ===== Learn 1: set operations =====
+from xxlimited import new
+
+
 python_students = {"Alice", "Bob", "Charlie"}
 ai_students = {"Bob", "Charlie", "Diana"}
 
@@ -40,6 +43,14 @@ print(sorted(python_students ^ ai_students))       # in exactly one set
 # print all students, students in both sessions, and morning-only students.
 # Write your code below ↓
 
+morning = {"Alice", "Bob", "Charlie"}
+afternoon = {"Bob", "Diana"}
+
+print(f"All students:{sorted(morning|afternoon)}")
+
+print(f"Students in both sessions:{sorted(morning & afternoon)}")
+
+print(f"Morning-only students:{sorted(morning - afternoon)}")
 
 # ===== Learn 2: compare permissions =====
 required = {"read", "write"}
@@ -54,19 +65,36 @@ print(given - required)       # extra permissions
 # print added tags and removed tags.
 # Write your code below ↓
 
+old_tags = {"python", "web", "api"}
+new_tags = {"python", "data", "api"}
+
+print(old_tags ^ new_tags)
 
 # ===== Big Exercise: course overlap =====
 # Given three course enrollment sets:
-#   python = {"Alice", "Bob", "Charlie", "Eve"}
-#   data = {"Bob", "Charlie", "Diana"}
-#   web = {"Alice", "Diana", "Eve"}
+#   python = {"Alice", "Bob", "Charlie", "Eve", "Jesus"}
+#   data = {"Bob", "Charlie", "Diana", "Jesus"}
+#   web = {"Alice", "Diana", "Eve", "Jesus"}
 # Print:
 #   1. students taking all three courses
 #   2. students taking Python but not Data
 #   3. students taking at least one course
 #   4. students taking exactly one course
 # Write your code below ↓
+python = {"Alice", "Bob", "Charlie", "Eve", "Jesus"}
+data = {"Bob", "Charlie", "Diana", "Jesus"}
+web = {"Alice", "Diana", "Eve", "Jesus"}
 
+
+print(python & data & web)
+
+print(python - data)
+
+print(python|data|web)
+
+print(python ^ data ^ web)  # symmetric difference 当出现三个集合的对称差运算时，它不表示恰好出现在其中一个而是出现在其中奇数个的对象
+
+print({student for student in python|data|web if sum(student in course for course in (python, data, web)) == 1})
 
 # ===== Reference Answers (try first, then compare) =====
 # Practice 1:

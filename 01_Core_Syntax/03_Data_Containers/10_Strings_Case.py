@@ -25,6 +25,9 @@ r'''
 '''
 
 # ===== Learn 1: parse a simple record =====
+# from itertools import product
+
+
 record = "Alice|20|Beijing"
 name, age_text, city = record.split("|")
 age = int(age_text)
@@ -34,6 +37,17 @@ print(f"{name} is {age} and lives in {city}.")
 # Parse record = "Book,39.9,2" into product, price_text, quantity_text.
 # Convert the numeric fields and print the total price.
 # Write your code below ↓
+
+record = "Book,39.9,2"
+
+product, price_text, quantity_text = record.split(",")
+
+price = float(price_text)
+
+quantity = int(quantity_text)
+
+total_price = price * quantity
+print(f"{product}: {total_price:.2f}")
 
 
 # ===== Learn 2: word statistics =====
@@ -47,6 +61,12 @@ print(f"Python count: {words.count('python')}")
 # print the total word count and the count of "red".
 # Write your code below ↓
 
+sentence = "red blue red green blue red"
+
+words = sentence.split()
+
+print(f"Total word count: {len(words)}")
+print(f"Red count: {words.count('red')}")
 
 # ===== Big Exercise: log line parser =====
 # Given log = "2025-08-11|INFO|User logged in":
@@ -55,6 +75,14 @@ print(f"Python count: {words.count('python')}")
 #   3. If level is "ERROR", print an extra warning line.
 # Write your code below ↓
 
+log = "2025-08-11|INFO|User logged in"
+
+date, level, message =log.split("|")
+
+print(f"[{level}] {date}: {message}")
+
+if level == "ERROR":
+    print("Warning: an error occurred")
 
 # ===== Reference Answers (try first, then compare) =====
 # Practice 1:

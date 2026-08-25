@@ -41,6 +41,11 @@ print(colors, type(colors))
 # Print its width, height, length, and whether 1920 is inside it.
 # Write your code below ↓
 
+dimensions = 1920, 1080
+
+print(f"Width: {dimensions[0]}, Height: {dimensions[1]}")
+print(f"Length: {len(dimensions)}, 1920 is {'inside' if 1920 in dimensions else 'outside'}")
+
 
 # ===== Learn 2: one-item tuples and immutability =====
 one_item = (42,)
@@ -58,12 +63,29 @@ print(user)
 # Then create pair = ("Python", "SQL") and print its second item.
 # Write your code below ↓
 
+single = ("Python",)
+
+print(type(single))
+
+pair = ("Python", "SQL")
+print(pair[1])
 
 # ===== Big Exercise: coordinate =====
 # Use a tuple to represent a 3D point (x, y, z).
 # Print each coordinate, the length, and a sliced tuple containing y and z.
 # Try to change x, observe the error, then leave that line commented out.
 # Write your code below ↓
+
+tuple = (10, 20, 30)
+
+for coordinate in tuple:
+    print(coordinate)
+
+print(len(tuple))
+
+print(tuple[1:])
+
+# tuple[0] = 40              # TypeError
 
 
 # ===== Reference Answers (try first, then compare) =====

@@ -39,6 +39,19 @@ print(clean.endswith("ing"))
 # strip it, print lowercase, uppercase, and whether it starts with "Hello".
 # Write your code below ↓
 
+text = "  Hello, World!  "
+
+clean_text = text.strip()
+
+print(text)
+
+print(clean_text)
+
+print(clean_text.lower())
+
+print(clean_text.upper())
+
+print(clean_text.startswith("Hello"))
 
 # ===== Learn 2: split and join =====
 line = "apple,banana,cherry"
@@ -55,6 +68,13 @@ print("_".join(words))
 # Given csv = "2025-08-11,Python,Beginner":
 # split it into fields, then join the fields with " / ".
 # Write your code below ↓
+
+csv = "2025-08-11,Python,Beginner"
+
+csv_parts = csv.split(",")
+
+print(csv_parts)
+print(" / ".join(csv_parts))
 
 
 # ===== Learn 3: search and replace =====
@@ -73,6 +93,18 @@ print(text.replace("Java", "Python"))
 # (Hint: use a loop for the cleaning step; sets are taught later.)
 # Write your code below ↓
 
+raw = "  Python, python, PYTHON  "
+
+parts = raw.lower().split(",")
+
+clean = []
+
+for part in parts:
+    part = part.strip()
+    if part not in clean:
+        clean.append(part)
+
+print("|".join(clean))
 
 # ===== Reference Answers (try first, then compare) =====
 # Practice 1:

@@ -38,6 +38,16 @@ for name, info in inventory.items():
 # Print every student's name and score, then add a new student.
 # Write your code below ↓
 
+gradebook = {"Alice":97.5, "Bob": 88.0, "Charlie": 92.0}
+
+for name, score in gradebook.items():
+    print(f"{name}: score={score}")
+
+gradebook["David"] = 85.0
+
+for name, score in gradebook.items():
+    print(f"{name}: score={score}")
+
 
 # ===== Learn 2: update a record =====
 inventory["pen"]["stock"] -= 5
@@ -49,6 +59,14 @@ print(inventory)
 # Given employees = {"Alice": "Developer", "Bob": "Designer"}:
 # change Bob's role, add Charlie, and print all records.
 # Write your code below ↓
+
+employees = {"Alice": "Developer", "Bob": "Designer"}
+
+employees["Bob"] = "Product Designer"
+employees["Charlie"] = "Tester"
+
+for name, role in employees.items():
+    print(f"{name}: role={role}")
 
 
 # ===== Big Exercise: gradebook manager =====
@@ -62,6 +80,23 @@ print(inventory)
 #   3. Print each student's average.
 #   4. Print students whose average is at least 90.
 # Write your code below ↓
+
+
+gradebook = {
+    "Alice": {"math": 90, "english": 95},
+    "Bob": {"math": 72, "english": 80},
+}
+
+gradebook["Charlie"] = {"math": 88, "english": 90}
+
+gradebook["Bob"].update({"math": 78})
+
+for name, scores in gradebook.items():
+    average = sum(scores.values()) / len(scores)
+    print(f"{name}: average={average:.1f}")
+    if average >= 90:
+        print(f"Excellent: {name}")
+
 
 
 # ===== Reference Answers (try first, then compare) =====

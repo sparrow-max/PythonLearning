@@ -37,6 +37,15 @@ print(f"Move by ({dx}, {dy})")
 # calculate and print the horizontal and vertical movement.
 # Write your code below ↓
 
+start = (2, 3)
+
+end = (8, 10)
+
+horizontal = end[0] - start[0]
+
+vertical = end[1] - start[1]
+
+print(f"Move by ({horizontal}, {vertical})")
 
 # ===== Learn 2: records in a list =====
 students = [
@@ -52,6 +61,11 @@ for name, score in students:
 # print each product name and price using tuple unpacking in the loop.
 # Write your code below ↓
 
+products = [("Pen", 2.0), ("Book", 15.5), ("Bag", 49.9)]
+
+for product in products:
+    name, price = product
+    print(f"{name}: {price:.1f}")
 
 # ===== Learn 3: tuple methods =====
 values = (1, 2, 2, 3, 2)
@@ -66,6 +80,13 @@ print(4 in values)
 #   3. Print the name, average, and whether the student passes (average >= 60).
 # Write your code below ↓
 
+records = [("Alice", 90, 95), ("Bob", 72, 80), ("Charlie", 88, 84)]
+
+for record in records:
+    name, score1, score2 = record
+    average = (score1 + score2) / 2
+    status = "Pass" if average >= 60 else "Fail"
+    print(f"{name}: {average:.1f} - {status}")
 
 # ===== Reference Answers (try first, then compare) =====
 # Practice 1:
