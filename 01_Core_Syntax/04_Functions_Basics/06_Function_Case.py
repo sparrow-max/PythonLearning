@@ -115,12 +115,12 @@ def item_total(item:dict):
     return item["price"] * item["quantity"]
 
 def cart_total(items:list):
-    sum = 0
+    total = 0
     for item in items:
-        sum += item_total(item)
-    return sum
+        total += item_total(item)
+    return total
 
-def format_total(item:dict):
+def format_item(item:dict):
     name = item["name"].strip().capitalize()
     return f'{name} x {item["quantity"]} = {item_total(item):.2f}'
 
@@ -130,9 +130,9 @@ items = [
 ]
 
 for item in items:
-    print(format_total(item))
+    print(format_item(item))
 
-print(cart_total(items))
+print(f"Cart total: {cart_total(items):.2f}")
 
 assert cart_total(items) == 50.0
 assert item_total(items[0]) == 10.0
