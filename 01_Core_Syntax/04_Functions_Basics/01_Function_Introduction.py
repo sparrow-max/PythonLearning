@@ -45,7 +45,7 @@ say_hello()  # reuse the same operation
 # Write your code below ↓
 
 def show_message():
-    print("Keep praticing!")
+    print("Keep practicing!")
 
 show_message()
 show_message()

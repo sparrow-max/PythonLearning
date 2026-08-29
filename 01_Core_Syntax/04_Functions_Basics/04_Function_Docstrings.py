@@ -73,13 +73,13 @@ print(rectangle_area(5, 4))
 # Print its result for 85 and 120.
 # Write your code below ↓
 
-def is_vaild_score(score):
+def is_valid_score(score):
     "Judge whether a score is valid (between 0 and 100)."
     return 0 <= score <= 100
 
-print(is_vaild_score(85),is_vaild_score(20),sep="\n")
+print(is_valid_score(85), is_valid_score(120), sep="\n")
 
-print(is_vaild_score.__doc__)
+print(is_valid_score.__doc__)
 
 # ===== Big Exercise: documented converter =====
 # Define celsius_to_fahrenheit(celsius) with a useful docstring.

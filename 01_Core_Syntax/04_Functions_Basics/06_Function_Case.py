@@ -27,7 +27,7 @@ r"""
 
 
 # ===== Learn 1: split a report into helpers =====
-def average(scores):
+def mean_score(scores):
     return sum(scores) / len(scores)
 
 
@@ -36,7 +36,7 @@ def status_for(score):
 
 
 def student_report(name, scores):
-    average_score = average(scores)
+    average_score = mean_score(scores)
     status = status_for(average_score)
     return f"{name}: {average_score:.1f} - {status}"
 
@@ -54,12 +54,12 @@ print(student_report("Bob", [55, 68, 60]))
 def total(numbers:list)->float:
     return sum(numbers)
 
-def _average(numbers:list)->float:
-    return total(numbers)/len(numbers)
+def average(numbers:list)->float:
+    return total(numbers) / len(numbers)
 
 numbers = [80, 90, 70]
 
-print(_average(numbers))
+print(average(numbers))
 
 # ===== Learn 2: process a list with a function =====
 def count_passed(scores):
@@ -82,8 +82,8 @@ print(f"Passed: {count_passed(scores)}")
 def format_prices(prices:list)-> list:
     result = []
     for n in prices:
-        str = f"{n:.2f}"
-        result.append(str)
+        formatted = f"{n:.2f}"
+        result.append(formatted)
     return result
 
 str_list = format_prices([2, 3.5, 10.0])
@@ -111,12 +111,31 @@ print("Discount tests passed")
 # Add at least two assert checks for item_total or cart_total.
 # Write your code below ↓
 
+def item_total(item:dict):
+    return item["price"] * item["quantity"]
+
+def cart_total(items:list):
+    sum = 0
+    for item in items:
+        sum += item_total(item)
+    return sum
+
+def format_total(item:dict):
+    name = item["name"].strip().capitalize()
+    return f'{name} x {item["quantity"]} = {item_total(item):.2f}'
+
 items = [
   {"name": "Pen", "price": 2.5, "quantity": 4},
   {"name": "Book", "price": 20.0, "quantity": 2},
 ]
 
+for item in items:
+    print(format_total(item))
 
+print(cart_total(items))
+
+assert cart_total(items) == 50.0
+assert item_total(items[0]) == 10.0
 
 # ===== Reference Answers (try first, then compare) =====
 # Practice 1:
