@@ -40,13 +40,14 @@ print(config)
 #   3. Update settings with theme = "dark".
 # Write your code below ↓
 
-settings = {"volume": 80}
+# Values may be int or str, so make the dictionary value type explicit.
+settings: dict[str, int | str] = {"volume": 80}
 
 print(settings.get("volume"))
 
 print(settings.get("theme", "light"))
 
-settings.update({"theme":"dark"})
+settings.update({"theme": "dark"})
 
 print(settings)
 
