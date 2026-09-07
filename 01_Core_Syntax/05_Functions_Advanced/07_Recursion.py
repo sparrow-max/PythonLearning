@@ -49,21 +49,25 @@ def countdown(number):
 countdown(3)
 
 # ===== Practice 1 =====
-# Decide whether the recursive call should happen before or after print(number).
-# The base case should handle 0; every other call should move toward 0.
-# Define recursive countdown_up(number) that prints 1 through number,
-# then prints "Done!". Test it with 4.
+# Preserve the initial value in original_number during every recursive call.
+# The base case returns silently. While calls return, print number; after
+# printing, use `number == original_number` to print "Done!" only once.
+# Define recursive countdown_up(number, original_number) that prints 1 through
+# number and then prints "Done!". Test it with countdown_up(4, 4).
 # Write your code below ↓
 
-def countdown_up(number):
+
+def countdown_up(number, original_number):
     if number == 0:
-        print("Done!")
         return
+    countdown_up(number - 1, original_number)
     print(number)
-    countdown_up(number - 1)
+    if number == original_number:
+        print("Done!")
 
 
-countdown_up(4)
+countdown_up(4, 4)
+
 
 # ===== Learn 2: recursive factorial =====
 def factorial(number):
@@ -86,12 +90,15 @@ print(factorial(5))  # 120
 # Print sum_to(5).
 # Write your code below ↓
 
+
 def sum_to(number):
-    if number == 0 :
+    if number == 0:
         return 0
     return number + sum_to(number - 1)
 
+
 print(sum_to(5))  # 15
+
 
 # ===== Learn 3: recursive power =====
 # Each call reduces exponent by one. When exponent reaches zero,
@@ -117,22 +124,25 @@ print(power(2, 4))  # 16
 # Print digit_sum(12345), which should be 15.
 # Write your code below ↓
 
+
 def digit_sum(number):
     if number == 0:
         return 0
     return number % 10 + digit_sum(number // 10)
 
+
 print(digit_sum(12345))  # 15
 
 # ===== Reference Answers (try first, then compare) =====
 # Practice 1:
-#   def countdown_up(number):
+#   def countdown_up(number, original_number):
 #       if number == 0:
-#           print("Done!")
 #           return
-#       countdown_up(number - 1)
+#       countdown_up(number - 1, original_number)
 #       print(number)
-#   countdown_up(4)
+#       if number == original_number:
+#           print("Done!")
+#   countdown_up(4, 4)
 # Practice 2:
 #   def sum_to(number):
 #       if number <= 0:

@@ -161,13 +161,16 @@ print(outer)  # [["a", "b"]]: the inner list is shared
 
 cart = ["Pen", "Book"]
 
-def add_item(cart:list, item):
+
+def add_item(cart: list, item):
     cart.append(item)
 
+
 def with_gift_wrap(cart: list):
-    cart_copy = cart
+    cart_copy = cart.copy()  # create a new outer list
     cart_copy.append("Gift wrap")
     return cart_copy
+
 
 add_item(cart, "Notebook")
 wrapped = with_gift_wrap(cart)

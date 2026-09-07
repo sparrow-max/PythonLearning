@@ -42,8 +42,6 @@ r"""
 # an extra nested level.
 
 
-
-
 def flatten(values):
     result = []
     for value in values:
@@ -114,6 +112,7 @@ print(transform_nested([1, [2, 3]], lambda number: number * 10))
 # Return the largest leaf value from [[3, 8], [2, [10, 4]]].
 # Write your code below ↓
 
+
 def nested_max(values):
     leaves = []
     for value in values:
@@ -122,6 +121,7 @@ def nested_max(values):
         else:
             leaves.append(value)
     return max(leaves)
+
 
 print(nested_max([[3, 8], [2, [10, 4]]]))
 
@@ -138,6 +138,7 @@ data = [1, [2, [3, 4]], 5]
 
 flat = flatten(data)
 
+
 def clean_numbers(values, transform):
     flat = flatten(values)
     new_flat = []
@@ -145,9 +146,13 @@ def clean_numbers(values, transform):
         new_flat.append(transform(value))
     return new_flat
 
-print(clean_numbers(data, lambda x: x * 2))
+
+transformed = clean_numbers(data, lambda number: number * 2)
+print(transformed)
 print(flat)
 print(sum(flat))
+assert flat == [1, 2, 3, 4, 5]
+assert sum(flat) == 15
 
 # ===== Reference Answers (try first, then compare) =====
 # Practice 1:

@@ -128,15 +128,15 @@ describe_order("Alice", "Pen", "Book", paid=True, city="Beijing")
 
 
 def make_report(title, *lines, **metadata):
-    print(f"{title}")
-    print("\n".join(lines))
+    result = [title]
+    result.extend(lines)
     for key, value in metadata.items():
-        print(f"{key}: {value}")
+        result.append(f"{key}: {value}")
+    return "\n".join(result)
 
 
-report = make_report(
-    "My Report", "Line 1", "Line 2", key1= "value1", key2= "value2"
-)
+report = make_report("My Report", "Line 1", "Line 2", key1="value1", key2="value2")
+print(report)
 
 # ===== Reference Answers (try first, then compare) =====
 # Practice 1:

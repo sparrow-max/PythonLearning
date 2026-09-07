@@ -62,7 +62,7 @@ language = "Python"
 
 
 def show_language():
-    language = "local"
+    language = "Local"
     print(f"inside:{language}")
 
 
