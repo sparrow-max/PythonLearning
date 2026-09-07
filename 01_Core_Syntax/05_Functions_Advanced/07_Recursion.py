@@ -55,6 +55,15 @@ countdown(3)
 # then prints "Done!". Test it with 4.
 # Write your code below ↓
 
+def countdown_up(number):
+    if number == 0:
+        print("Done!")
+        return
+    print(number)
+    countdown_up(number - 1)
+
+
+countdown_up(4)
 
 # ===== Learn 2: recursive factorial =====
 def factorial(number):
@@ -77,6 +86,12 @@ print(factorial(5))  # 120
 # Print sum_to(5).
 # Write your code below ↓
 
+def sum_to(number):
+    if number == 0 :
+        return 0
+    return number + sum_to(number - 1)
+
+print(sum_to(5))  # 15
 
 # ===== Learn 3: recursive power =====
 # Each call reduces exponent by one. When exponent reaches zero,
@@ -102,6 +117,12 @@ print(power(2, 4))  # 16
 # Print digit_sum(12345), which should be 15.
 # Write your code below ↓
 
+def digit_sum(number):
+    if number == 0:
+        return 0
+    return number % 10 + digit_sum(number // 10)
+
+print(digit_sum(12345))  # 15
 
 # ===== Reference Answers (try first, then compare) =====
 # Practice 1:

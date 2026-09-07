@@ -34,6 +34,8 @@ r"""
 # ===== Learn 1: pass a function as an argument =====
 # A function name without parentheses refers to the function object.
 # Parentheses call the function immediately and produce its return value.
+
+
 def add(a, b):
     return a + b
 
@@ -58,6 +60,18 @@ print(apply_operation(3, 4, multiply))
 # Use apply_operation() to calculate 10 - 3 and 20 / 5.
 # Write your code below ↓
 
+# def apply_operation(a, b, operation):
+#     return operation(a, b)
+
+def subtract(a, b):
+    return a - b
+
+
+def divide(a, b):
+    return a / b
+
+print(apply_operation(10, 3, subtract))
+print(apply_operation(20, 5, divide))
 
 # ===== Learn 2: return a function =====
 # make_multiplier is a function factory: each call creates a new function.
@@ -81,6 +95,14 @@ print(triple(5))
 # Create square = make_power(2) and print square(6).
 # Write your code below ↓
 
+def make_power(exponent):
+    def power(number):
+        return number ** exponent
+    return power
+
+
+square = make_power(2)
+print(square(6))
 
 # ===== Learn 3: named functions as sorting keys =====
 # sorted() calls get_score(record) for each record and compares the
@@ -104,6 +126,24 @@ print(sorted(students, key=get_score, reverse=True))
 # Define double(number) and square(number), then process [1, 2, 3]
 # with both functions and print both results.
 # Write your code below ↓
+
+def process_numbers(numbers, operation):
+    list = []
+    for num in numbers:
+        list.append(operation(num))
+    return list
+
+def double(number):
+    return number * 2
+
+def square(number):
+    return number ** 2
+
+numbers = [1, 2, 3]
+result = process_numbers(numbers, double)
+print(result)
+result = process_numbers(numbers, square)
+print(result)
 
 
 # ===== Reference Answers (try first, then compare) =====

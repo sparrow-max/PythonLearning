@@ -159,6 +159,20 @@ print(outer)  # [["a", "b"]]: the inner list is shared
 #      which operation created a new outer list.
 # Write your code below ↓
 
+cart = ["Pen", "Book"]
+
+def add_item(cart:list, item):
+    cart.append(item)
+
+def with_gift_wrap(cart: list):
+    cart_copy = cart
+    cart_copy.append("Gift wrap")
+    return cart_copy
+
+add_item(cart, "Notebook")
+wrapped = with_gift_wrap(cart)
+print(cart)
+print(wrapped)
 
 
 # ===== Reference Answers (try first, then compare) =====

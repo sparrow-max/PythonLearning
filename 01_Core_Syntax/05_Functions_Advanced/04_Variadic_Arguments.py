@@ -57,6 +57,20 @@ print(add_all(*values))  # unpack the list into positional arguments
 # Write your code below ↓
 
 
+def multiply_all(*numbers):
+    multiply = 1
+    for num in numbers:
+        multiply *= num
+    return multiply
+
+
+print(multiply_all(2, 3, 4))
+
+value = [5, 6]
+
+print(multiply_all(*value))
+
+
 # ===== Learn 2: **kwargs =====
 # Keyword arguments are collected by name. For example,
 # show_profile(name="Alice", age=20) creates info == {"name": "Alice", "age": 20}.
@@ -77,6 +91,14 @@ show_profile(**profile)  # unpack the dictionary into keyword arguments
 # Define print_settings(**settings) that prints each setting as
 # "key = value". Call it with theme="dark", font_size=14, compact=True.
 # Write your code below ↓
+
+
+def print_settings(**settings):
+    for key, value in settings.items():
+        print(f"{key} = {value}")
+
+
+print_settings(theme="dark", font_size=14, compact=True)
 
 
 # ===== Learn 3: combine parameter kinds =====
@@ -104,6 +126,17 @@ describe_order("Alice", "Pen", "Book", paid=True, city="Beijing")
 # Call it with at least two lines and two metadata entries, then print it.
 # Write your code below ↓
 
+
+def make_report(title, *lines, **metadata):
+    print(f"{title}")
+    print("\n".join(lines))
+    for key, value in metadata.items():
+        print(f"{key}: {value}")
+
+
+report = make_report(
+    "My Report", "Line 1", "Line 2", key1= "value1", key2= "value2"
+)
 
 # ===== Reference Answers (try first, then compare) =====
 # Practice 1:

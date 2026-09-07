@@ -56,6 +56,11 @@ print(add_with_def(3, 5))
 # Print the results for 8 and 7.
 # Write your code below ↓
 
+def check_number(number, predicate):
+    return predicate(number)
+
+print(check_number(8, lambda number: number % 2 == 0))
+print(check_number(7, lambda number: number % 2 == 0))
 
 # ===== Learn 2: lambda as a key function =====
 students = [
@@ -74,6 +79,11 @@ print(by_name_length)
 # use sorted() with a lambda to sort by word length.
 # Write your code below ↓
 
+words = ["python", "is", "powerful", "and", "clear"]
+
+sorted_words = sorted(words, key = lambda word: len(word))
+
+print(sorted_words)
 
 # ===== Learn 3: map and filter =====
 numbers = [1, 2, 3, 4, 5]
@@ -97,6 +107,19 @@ print(evens)
 # Print all three results.
 # Write your code below ↓
 
+scores = [55, 72, 88, 59, 96]
+
+scores_above_60 = [*filter(lambda score: score >= 60, scores)]
+
+print(scores_above_60)
+
+scores_above_60_bonus = [score + 5 for score in scores_above_60]
+
+print(scores_above_60_bonus)
+
+sorted_scores = sorted(scores, key=lambda score: score, reverse=True)
+
+print(sorted_scores)
 
 # ===== Reference Answers (try first, then compare) =====
 # Practice 1:

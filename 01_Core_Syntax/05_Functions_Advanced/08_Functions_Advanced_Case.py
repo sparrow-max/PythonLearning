@@ -40,6 +40,10 @@ r"""
 # At every level, inspect one value: recurse for a list, append for a leaf.
 # `extend()` merges the returned list; `append()` would incorrectly create
 # an extra nested level.
+
+
+
+
 def flatten(values):
     result = []
     for value in values:
@@ -59,6 +63,19 @@ print(flatten(nested))  # [1, 2, 3, 4, 5]
 # Define recursive count_items(values) that counts all non-list values
 # inside a nested list. Test it with [1, [2, [3, 4]], 5].
 # Write your code below ↓
+
+
+def count_items(values):
+    count = 0
+    for value in values:
+        if isinstance(value, list):
+            count += count_items(value)
+        else:
+            count += 1
+    return count
+
+
+print(count_items([1, [2, [3, 4]], 5]))
 
 
 # ===== Learn 2: recursively sum nested numbers =====
@@ -97,6 +114,16 @@ print(transform_nested([1, [2, 3]], lambda number: number * 10))
 # Return the largest leaf value from [[3, 8], [2, [10, 4]]].
 # Write your code below ↓
 
+def nested_max(values):
+    leaves = []
+    for value in values:
+        if isinstance(value, list):
+            leaves.append(nested_max(value))
+        else:
+            leaves.append(value)
+    return max(leaves)
+
+print(nested_max([[3, 8], [2, [10, 4]]]))
 
 # ===== Big Exercise: nested data pipeline =====
 # Given data = [1, [2, [3, 4]], 5]:
@@ -107,6 +134,20 @@ print(transform_nested([1, [2, 3]], lambda number: number * 10))
 #   4. Add assertions for the flattened list and its sum.
 # Write your code below ↓
 
+data = [1, [2, [3, 4]], 5]
+
+flat = flatten(data)
+
+def clean_numbers(values, transform):
+    flat = flatten(values)
+    new_flat = []
+    for value in flat:
+        new_flat.append(transform(value))
+    return new_flat
+
+print(clean_numbers(data, lambda x: x * 2))
+print(flat)
+print(sum(flat))
 
 # ===== Reference Answers (try first, then compare) =====
 # Practice 1:

@@ -53,6 +53,11 @@ print(greet(name="Charlie", punctuation="!!!"))
 # Print power(5) and power(2, 3).
 # Write your code below ↓
 
+def power(base, exponent = 2):
+    return base ** exponent
+
+print(power(5))
+print(power(2, 3))
 
 # ===== Learn 2: default values and keyword arguments =====
 def create_profile(name, city="Unknown", active=True):
@@ -80,6 +85,11 @@ print(optional_city is None)  # True
 # Test the default call and a call with currency="¥".
 # Write your code below ↓
 
+def foemat_price(price, currency= "$", decimals = 2):
+    return f"{currency}{price:.{decimals}f}"
+
+print(foemat_price(12.5))
+print(foemat_price(12.5, currency="¥"))
 
 # ===== Learn 3: the mutable-default pitfall =====
 # Unsafe form (do not run):
@@ -115,6 +125,13 @@ print(second)  # ["B"]
 # "greeting, nameending".
 # Call it with only a name, then customize both default parameters.
 # Write your code below ↓
+
+def build_message(name, greeting = "Hello", ending= "!"):
+    return f"{greeting}, {name}{ending}"
+
+print(build_message("Alice"))
+print(build_message("Bob", greeting="Welcome", ending="."))
+
 
 
 # ===== Reference Answers (try first, then compare) =====
