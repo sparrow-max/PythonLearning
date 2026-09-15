@@ -47,10 +47,14 @@ PYTHON
         return f"name={__name__}, file={Path(__file__).name}"
 
 -> str：类型注解，表明该函数返回一个字符串。
+
 __name__：Python 内置变量，表示当前模块的名称。
+
 如果该文件是直接运行的，__name__ 的值为 "__main__"。
 如果该文件是被导入的，__name__ 的值为模块的文件名（不含 .py 后缀）。
+
 __file__：当前模块的文件路径。
+
 Path(__file__).name：通过 pathlib.Path 提取文件名部分（例如 introduction.py）。
 f-string：格式化字符串，用于将变量值嵌入到字符串中。
 ⚠️ 注意：该函数使用了 Path，因此文件顶部需要 from pathlib import Path 才能正常运行。
@@ -76,14 +80,18 @@ module_message 是定义在模块顶层（模块作用域）的变量。
 每个 Python 文件都是一个独立的模块，拥有自己的命名空间（namespace）。
 该变量只能通过 import 该模块后使用 模块名.module_message 来访问，或在模块内部直接使用。
 输出结果：
+
 TEXT
     defined in the introduction module
+
 核心概念总结
     概念	               说明
 模块（Module）	一个 .py 文件就是一个模块
 命名空间（Namespace）	每个模块拥有独立的变量作用域
+
 __name__	标识模块名，可用于区分"直接运行"与"被导入"
 __file__	当前模块的路径
+
 模块级变量	在模块顶层定义的变量，属于该模块的命名空间
 常见的应用模式
 利用 __name__ 可以让模块在被直接运行时执行测试代码，而在被导入时不执行：
@@ -109,23 +117,33 @@ print(module_message)
 # this file is run directly.
 # Write your code below ↓
 
+module_label: str = __name__
+print(module_label)
+
+# 当直接运行该文件时，__name__ 的值为 "__main__"
+# 当作为模块导入时，__name__ 的值为模块的文件名（不含 .py 后缀）
 
 # ===== Learn 2: protect script-only behavior =====
-def main() -> None:
-    print("main() is running")
-    print(f"direct execution: {__name__ == '__main__'}")
+# def main() -> None:
+#     print("main() is running")
+#     print(f"direct execution: {__name__ == '__main__'}")
 
 
 # This block runs when the file is executed as a script.
 # It does not run automatically when another module imports this file.
-if __name__ == "__main__":
-    main()
+# if __name__ == "__main__":
+#     main()
 
 # ===== Practice 2 =====
 # Define run_demo() -> None that prints one short demonstration message.
 # Add a main guard that calls run_demo() only when this file is run directly.
 # Write your code below ↓
 
+def run_demo() -> None:
+    print("run_demo() is running")
+
+if __name__ == "__main__":
+    run_demo()
 
 # ===== Learn 3: top-level code and reusable definitions =====
 # Definitions such as functions are useful to import. Unconditional print()
@@ -144,6 +162,14 @@ print(add_tax(100.0))
 # Do not call main() unconditionally outside the guard.
 # Write your code below ↓
 
+def load_message() -> str:
+    return "Reusable module code"
+
+def main() -> None:
+    print(load_message())
+
+if __name__ == "__main__":
+    main()
 
 # ===== Reference Answers (try first, then compare) =====
 # Practice 1:

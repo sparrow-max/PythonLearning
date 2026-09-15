@@ -1,4 +1,4 @@
-r'''
+r"""
 ==================================================
 第 02 课：模块：导入模块  |  Modules: Importing Modules
 菜单对应：menu.md 第 74 课
@@ -33,7 +33,7 @@ r'''
 - 使用别名后要统一使用别名，例如 `stats.mean()`
 - `from module import name` 会把 name 放进当前命名空间，注意命名冲突
 - 不要使用通配符导入：`from module import *`
-'''
+"""
 
 import math
 import statistics as stats
@@ -55,12 +55,15 @@ print(circle_area)
 # Use math.sqrt() and print the result.
 # Write your code below ↓
 
+diagonal = math.sqrt(3**2 + 4**2)
+print(diagonal)
+
 
 # ===== Learn 2: aliases and selected names =====
 scores = [80, 90, 100]
-print(stats.mean(scores))       # alias: statistics is used as stats
+print(stats.mean(scores))  # alias: statistics is used as stats
 print(stats.median(scores))
-print(factorial(5))             # selected name: imported directly from math
+print(factorial(5))  # selected name: imported directly from math
 
 # A selected import can be convenient, but it hides the module prefix.
 # Choose the form that keeps the code easiest to read.
@@ -69,6 +72,12 @@ print(factorial(5))             # selected name: imported directly from math
 # Import statistics with the alias stats and print the mean and median of
 # [12, 15, 18, 21]. Keep the alias consistent in both calls.
 # Write your code below ↓
+
+import statistics as stats
+
+scores = [12, 15, 18, 21]
+print(stats.mean(scores))
+print(stats.median(scores))
 
 
 # ===== Learn 3: combine imported modules =====
@@ -88,7 +97,20 @@ print(current_file.parent.name)
 #   4. Use Path(__file__).name in the report title.
 # Return or print a readable multi-line report.
 # Write your code below ↓
+import math
+import statistics as stats
+from pathlib import Path
 
+measurements = [1.2, 2.5, 3.75]
+
+average = stats.mean(measurements)
+accurate_sum = math.fsum(measurements)
+
+line = [Path(__file__).name]
+line.extend([f"{average:.2f}", f"{accurate_sum:.2f}"])
+
+output = "\n".join(line)
+print(f"Output:\n{output}")
 
 # ===== Reference Answers (try first, then compare) =====
 # Practice 1:

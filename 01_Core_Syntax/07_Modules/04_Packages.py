@@ -49,6 +49,10 @@ print(format_report("Course Report", ["Modules", "Packages"]))
 # [70.0, 85.0, 95.0]. Print the result.
 # Write your code below ↓
 
+from study_tools import mean
+
+print(mean([70.0, 85.0, 95.0]))
+
 
 # ===== Learn 2: import from a submodule =====
 print(metrics.highest(scores))
@@ -60,6 +64,8 @@ print(submodule_bullet_list(["from study_tools.formatting", "direct submodule ac
 # Use metrics.highest() to find the highest value in [12.5, 18.0, 15.5].
 # Print the result and explain in a comment that metrics is a submodule.
 # Write your code below ↓
+
+print(metrics.highest([12.5, 18.0, 15.5]))
 
 
 # ===== Learn 3: package-level re-exports =====
@@ -78,6 +84,16 @@ print(submodule_bullet_list(["from study_tools.formatting", "direct submodule ac
 # Return the report instead of printing inside the function.
 # Call it with [72.5, 88.0, 91.5] and print the returned dashboard.
 # Write your code below ↓
+
+def build_dashboard(title: str, scores: list[float]) -> str:
+    details = bullet_list([
+        f"Average: {mean(scores):.1f}",
+        f"Highest: {metrics.highest(scores):.1f}",
+    ])
+    return format_report(title, [details])
+
+
+print(build_dashboard("Exam Dashboard", [72.5, 88.0, 91.5]))
 
 
 # ===== Reference Answers (try first, then compare) =====

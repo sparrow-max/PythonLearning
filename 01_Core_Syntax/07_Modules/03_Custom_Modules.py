@@ -56,7 +56,8 @@ print(number_tools.__name__)
 # Use number_tools.clamp() to keep 135 inside the range 0 to 100.
 # Use number_tools.is_even() to test 42. Print both results.
 # Write your code below ↓
-
+print(number_tools.clamp(135, 0, 100))
+print(number_tools.is_even(42))
 
 # ===== Learn 2: import selected names and aliases =====
 values = [10.0, 20.0, 30.0]
@@ -71,6 +72,8 @@ print(nt.average(values))
 # Print the slug and the word count.
 # Write your code below ↓
 
+print(make_slug("  Learn Python Modules  "))
+print(word_count("  Learn Python Modules  "))
 
 # ===== Learn 3: keep module self-tests out of imports =====
 # number_tools.py and text_tools.py contain small self-tests under:
@@ -88,6 +91,21 @@ print(nt.average(values))
 # Use number_tools.average() for the average length.
 # Call it with a sample sentence and print the returned summary.
 # Write your code below ↓
+
+def summarize_text(text: str) -> str:
+    ntext = normalize(text)
+    words = ntext.split()
+    word_count = len(words)
+    average_length = number_tools.average([float(len(word)) for word in words])
+    slug = make_slug(text)
+    return (
+        f"Text: {ntext}\n"
+        f"Words: {word_count}\n"
+        f"Slug: {slug}\n"
+        f"Average length: {average_length:.1f}"
+    )
+
+print(summarize_text("  Learn Python Modules  "))
 
 
 # ===== Reference Answers (try first, then compare) =====
