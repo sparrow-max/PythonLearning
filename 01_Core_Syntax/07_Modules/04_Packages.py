@@ -49,8 +49,6 @@ print(format_report("Course Report", ["Modules", "Packages"]))
 # [70.0, 85.0, 95.0]. Print the result.
 # Write your code below ↓
 
-from study_tools import mean
-
 print(mean([70.0, 85.0, 95.0]))
 
 
@@ -85,11 +83,14 @@ print(metrics.highest([12.5, 18.0, 15.5]))
 # Call it with [72.5, 88.0, 91.5] and print the returned dashboard.
 # Write your code below ↓
 
+
 def build_dashboard(title: str, scores: list[float]) -> str:
-    details = bullet_list([
-        f"Average: {mean(scores):.1f}",
-        f"Highest: {metrics.highest(scores):.1f}",
-    ])
+    details = bullet_list(
+        [
+            f"Average: {mean(scores):.1f}",
+            f"Highest: {metrics.highest(scores):.1f}",
+        ]
+    )
     return format_report(title, [details])
 
 

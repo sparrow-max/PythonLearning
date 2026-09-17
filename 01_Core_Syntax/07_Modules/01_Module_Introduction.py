@@ -34,9 +34,8 @@ r"""
 
 from pathlib import Path
 
-
 # ===== Learn 1: a file has a module identity =====
-'''
+"""
 这段 Python 代码演示了模块（module）的基本概念，包括模块的命名空间和模块级变量。
 
 逐部分解析
@@ -100,7 +99,9 @@ PYTHON
     if __name__ == "__main__":
         # 仅在直接运行时执行
         print("作为主程序运行")
-'''
+"""
+
+
 def describe_module() -> str:
     return f"name={__name__}, file={Path(__file__).name}"
 
@@ -139,11 +140,14 @@ print(module_label)
 # Add a main guard that calls run_demo() only when this file is run directly.
 # Write your code below ↓
 
+
 def run_demo() -> None:
     print("run_demo() is running")
 
+
 if __name__ == "__main__":
     run_demo()
+
 
 # ===== Learn 3: top-level code and reusable definitions =====
 # Definitions such as functions are useful to import. Unconditional print()
@@ -162,11 +166,14 @@ print(add_tax(100.0))
 # Do not call main() unconditionally outside the guard.
 # Write your code below ↓
 
+
 def load_message() -> str:
     return "Reusable module code"
 
+
 def main() -> None:
     print(load_message())
+
 
 if __name__ == "__main__":
     main()
